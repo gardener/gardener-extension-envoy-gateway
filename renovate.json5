@@ -4,7 +4,7 @@
     enabled: true,
   },
   extends: [
-    'helpers:pinGitHubActionDigests',
+    'github>gardener/ci-infra//config/renovate/recommended.json5',
     'config:recommended',
     'github>gardener/ci-infra//config/renovate/automerge-with-tide.json5',
   ],
