@@ -33,6 +33,16 @@
   separateMinorPatch: true,
   packageRules: [
     {
+      matchManagers: [
+        'custom.regex',
+      ],
+      matchUpdateTypes: [
+        'patch',
+        'digest',
+      ],
+      automerge: true,
+    },
+    {
       groupName: 'golang',
       matchDatasources: [
         'docker',
