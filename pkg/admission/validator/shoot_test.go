@@ -16,7 +16,6 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
 	configinstall "github.com/gardener/gardener-extension-envoy-gateway/pkg/apis/config/install"
@@ -70,7 +69,7 @@ func TestHandle_ExtensionNotEnabled_Allowed(t *testing.T) {
 	v := newValidatorForScheme(testScheme(t))
 	shoot := &gardencorev1beta1.Shoot{
 		Spec: gardencorev1beta1.ShootSpec{
-			Purpose:    ptr.To(gardencorev1beta1.ShootPurposeDevelopment),
+			Purpose:    new(gardencorev1beta1.ShootPurposeDevelopment),
 			Extensions: []gardencorev1beta1.Extension{shootExtension("some-other-extension", nil)},
 		},
 	}
@@ -87,7 +86,7 @@ func TestHandle_WrongPurpose_Denied(t *testing.T) {
 	v := newValidatorForScheme(testScheme(t))
 	shoot := &gardencorev1beta1.Shoot{
 		Spec: gardencorev1beta1.ShootSpec{
-			Purpose:    ptr.To(gardencorev1beta1.ShootPurposeProduction),
+			Purpose:    new(gardencorev1beta1.ShootPurposeProduction),
 			Extensions: []gardencorev1beta1.Extension{shootExtension(ExtensionType, nil)},
 		},
 	}

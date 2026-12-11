@@ -1000,7 +1000,7 @@ func (d *Deployer) podDisruptionBudget() *policyv1.PodDisruptionBudget {
 					LabelInstance: DeploymentName,
 				},
 			},
-			UnhealthyPodEvictionPolicy: ptr.To(policyv1.AlwaysAllow),
+			UnhealthyPodEvictionPolicy: new(policyv1.AlwaysAllow),
 		},
 	}
 }
