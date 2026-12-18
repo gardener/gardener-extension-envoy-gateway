@@ -99,6 +99,13 @@
       ],
     },
     {
+      // helm does not support k8s.io v0.38 yet, see https://github.com/gardener/gardener-extension-envoy-gateway/pull/123
+      matchPackageNames: [
+        'k8s.io/code-generator',
+      ],
+      allowedVersions: '<0.38.0',
+    },
+    {
       matchFileNames: [
         'chart/**',
         'cmd/**',
